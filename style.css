@@ -32,6 +32,7 @@ body {
     color: var(--text-color);
     min-height: 100vh;
     padding: 35px 20px;
+    overflow-x: hidden;
     transition: background 0.3s, color 0.3s;
 }
 .app {
@@ -178,6 +179,38 @@ body {
 .stat-card p {
     font-size: 30px;
     font-weight: 700;
+}
+/* TABLET RESPONSIVE - STATISTICS */
+@media (max-width: 768px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+}
+
+/* MOBILE RESPONSIVE - STATISTICS */
+@media (max-width: 480px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .stat-card p {
+        font-size: 24px;
+    }
 }
 /* Add Task Section */
 .task-form-section {
@@ -527,7 +560,7 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 270px;
+    width: min(270px, 85vw);
     height: 100vh;
     padding: 25px 18px;
     background: var(--card-color);
@@ -622,7 +655,7 @@ body.sidebar-open {
     position: absolute;
     top: 55px;
     right: 0;
-    width: 270px;
+    width: min(270px, calc(100vw - 40px));
     padding: 20px;
     background: var(--card-color);
     border: 1px solid var(--border-color);
@@ -763,4 +796,163 @@ body.sidebar-open {
     border: none;
     font-size: 30px;
     cursor: pointer;
+}
+
+/* CALENDAR SECTION */
+
+.calendar-section {
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.calendar-header h2 {
+    font-size: 20px;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.calendar-navigation h3 {
+    min-width: 140px;
+    text-align: center;
+}
+
+.calendar-navigation button {
+    background: var(--input-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.calendar-weekdays div {
+    text-align: center;
+    color: var(--muted-color);
+    font-weight: bold;
+    padding: 10px 0;
+}
+
+.calendar-day {
+    min-height: 75px;
+    background: var(--input-color);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    padding: 10px;
+    text-align: center;
+    color: var(--text-color);
+    position: relative;
+}
+
+.calendar-day.today {
+    border: 2px solid var(--acent-color);
+}
+
+.calendar-day.selected {
+    background: var(--acent-color);
+    color: white;
+}
+
+.calendar-day.has-tasks::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--success-color);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@media (max-width: 480px) {
+    .calendar-section {
+        padding: 12px;
+    }
+
+    .calendar-weekdays,
+    .calendar-days {
+        gap: 4px;
+    }
+
+    .calendar-day {
+        min-height: 48px;
+        padding: 7px 2px;
+        font-size: 13px;
+    }
+
+    .calendar-navigation h3 {
+        min-width: 110px;
+        font-size: 15px;
+    }
+}
+
+/* SELECTED DATE TASK DETAILS */
+
+.selected-date-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--input-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.selected-date-info h3 {
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.selected-date-info p {
+    color: var(--muted-color);
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 7px;
+    background: var(--card-color);
+    overflow-wrap: anywhere;
+}
+
+.calendar-task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 7px;
+    background: var(--card-color);
+}
+
+.calendar-task-title {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.calendar-task-priority {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: var(--border-color);
 }

@@ -187,6 +187,7 @@
                         <option value="High">High</option>
                     </select>
                     <input type="date" id="taskDueDate" required>
+                    <input type="time" id="taskDueTime" required>
                     <button type="submit">Add Task</button>
                 </form>
             </section>
@@ -200,65 +201,45 @@
                     <button class="filter-btn" data-filter="high">High Priority</button>
                 </div>
             </section>
-            <!--Task List-->
-            
-<!-- SIDEBAR NAVIGATION -->
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
+            <!-- Calendar Section -->
+<section class="calendar-section" id="calendarSection">
 
-    <div class="sidebar-header">
-        <h2>Menu</h2>
-        <button id="closeSidebar" class="close-sidebar">✕</button>
+    <div class="calendar-header">
+        <h2>Task Calendar</h2>
+
+        <div class="calendar-navigation">
+            <button id="prevMonth">❮</button>
+            <h3 id="currentMonth"></h3>
+            <button id="nextMonth">❯</button>
+        </div>
     </div>
 
-    <nav class="sidebar-nav">
+    <div class="calendar-weekdays">
+        <div>Sun</div>
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+    </div>
 
-        <a href="dashboard.html" class="nav-item active">
-            <span>🏠</span>
-            <span>Dashboard</span>
-        </a>
+    <div class="calendar-days" id="calendarDays"></div>
+    <div class="selected-date-info" id="selectedDateInfo">
+    Select a date to view details.
+</div>
 
-        <a href="#tasksSection" class="nav-item">
-            <span>📝</span>
-            <span>My Tasks</span>
-        </a>
+</section>
+<!-- TASK LIST -->
+<section class="tasks-section" id="tasksSection">
 
-        <a href="#" class="nav-item">
-            <span>📅</span>
-            <span>Calendar</span>
-        </a>
+    <h2>My Tasks</h2>
 
-        <a href="#" class="nav-item">
-            <span>📈</span>
-            <span>Activity</span>
-        </a>
+    <div id="taskList">
+        <!-- Tasks will appear here -->
+    </div>
 
-        <a href="#" class="nav-item">
-            <span>📊</span>
-            <span>Analytics</span>
-        </a>
-
-        <a href="#" class="nav-item">
-            <span>🎮</span>
-            <span>Relax Zone</span>
-        </a>
-
-        <a href="#" class="nav-item">
-            <span>⚙️</span>
-            <span>Settings</span>
-        </a>
-
-    </nav>
-
-</aside>
-
-<!-- SIDEBAR BACKGROUND OVERLAY -->
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-                <h2>My Tasks</h2>
-                <div id="taskList">
-                    <!--Tasks will be appear here -->
-                </div>
-            </section>
-        </main>
+</section>
         <!-- PROFILE IMAGE VIEW MODAL -->
 <div class="image-view-modal" id="imageViewModal">
     <button type="button" id="closeImageView" class="close-image-view">
