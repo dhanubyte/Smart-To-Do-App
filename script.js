@@ -26,6 +26,75 @@ const taskPriority=document.getElementById("taskPriority");
 const taskDueDate=document.getElementById("taskDueDate");
 const taskDueTime = document.getElementById("taskDueTime");
 const taskDescription = document.getElementById("taskDescription");
+// REMINDER ELEMENTS
+const taskReminderEnabled = document.getElementById("taskReminderEnabled");
+const browserReminderEnabled = document.getElementById("browserReminderEnabled");
+const reminderType = document.getElementById("reminderType");
+const customReminderContainer = document.getElementById("customReminderContainer");
+const customReminderDate = document.getElementById("customReminderDate");
+const customReminderTime = document.getElementById("customReminderTime");
+const reminderChannel = document.getElementById("reminderChannel");
+// SHOW / HIDE REMINDER SETTINGS
+
+function updateReminderSettings() {
+
+    const enabled = taskReminderEnabled.checked;
+
+    reminderType.disabled = !enabled;
+    reminderChannel.disabled = !enabled || browserReminderEnabled.checked;
+    browserReminderEnabled.disabled = !enabled;
+
+    if (!enabled) {
+        customReminderContainer.hidden = true;
+        return;
+    }
+
+    customReminderContainer.hidden = reminderType.value !== "custom";
+}
+
+// Enable or disable reminder
+taskReminderEnabled.addEventListener("change", updateReminderSettings);
+
+// Change reminder timing
+reminderType.addEventListener("change", updateReminderSettings);
+// BROWSER NOTIFICATION PERMISSION
+
+browserReminderEnabled.addEventListener("change", async function () {
+
+    if (!this.checked) {
+        return;
+    }
+
+    // Check browser notification support
+    if (!("Notification" in window)) {
+        alert("Your browser does not support notifications.");
+        this.checked = false;
+        return;
+    }
+
+    // Request notification permission
+    if (Notification.permission === "default") {
+
+        const permission = await Notification.requestPermission();
+
+        if (permission !== "granted") {
+            alert("Notification permission was not granted.");
+            this.checked = false;
+        }
+
+    } else if (Notification.permission === "denied") {
+
+        alert("Notifications are blocked. Please allow them in your browser settings.");
+        this.checked = false;
+
+    }
+
+});
+// Update delivery options when browser toggle changes
+browserReminderEnabled.addEventListener("change", updateReminderSettings);
+
+// Set initial reminder visibility
+updateReminderSettings();
 //TASK LIST
 const taskList=document.getElementById("taskList");
 const searchInput=document.getElementById("searchInput");
@@ -43,27 +112,153 @@ let tasks=JSON.parse(localStorage.getItem("smartTodoTasks")) || [];
 function saveTasks() {
     localStorage.setItem("smartTodoTasks",JSON.stringify(tasks));
 }
+/* ============================= */
+/* REMINDER TIME CALCULATION */
+/* ============================= */
+
+function getTaskReminderTime(task) {
+
+    if (!task.reminderEnabled || !task.browserNotification) {
+        return null;
+    }
+
+    // Custom reminder
+    if (task.reminderType === "custom") {
+        return task.reminderAt
+            ? new Date(task.reminderAt)
+            : null;
+    }
+
+    // Preset reminder
+    const dueDateTime = new Date(
+        `${task.dueDate}T${task.dueTime || "23:59"}`
+    );
+
+    const minutesBefore = Number(task.reminderType);
+
+    return new Date(
+        dueDateTime.getTime() - minutesBefore * 60 * 1000
+    );
+}
+/* ============================= */
+/* CHECK TASK REMINDERS */
+/* ============================= */
+
+function checkTaskReminders() {
+
+    // Check browser notification permission
+    if (!("Notification" in window) ||
+        Notification.permission !== "granted") {
+        return;
+    }
+
+    const now = new Date();
+
+    tasks.forEach(function(task) {
+
+        // Skip completed or disabled reminders
+        if (
+            task.completed ||
+            !task.reminderEnabled ||
+            !task.browserNotification ||
+            task.reminderSent
+        ) {
+            return;
+        }
+
+        const reminderTime = getTaskReminderTime(task);
+
+        if (!reminderTime || isNaN(reminderTime.getTime())) {
+            return;
+        }
+
+        const taskDeadline = new Date(
+            `${task.dueDate}T${task.dueTime || "23:59"}`
+        );
+
+        // Check whether reminder time has arrived
+        if (now >= reminderTime && now < taskDeadline) {
+
+            new Notification("Smart To-Do Reminder 🔔", {
+                body: `Your task "${task.title}" is approaching its deadline!`
+            });
+
+            // Prevent duplicate notifications
+            task.reminderSent = true;
+
+            saveTasks();
+        }
+
+    });
+}
+/* ============================= */
+/* START REMINDER SCHEDULER */
+/* ============================= */
+
+// Check reminders immediately when dashboard opens
+checkTaskReminders();
+
+// Check again every 15 seconds
+setInterval(checkTaskReminders, 15000);
 /* ADD TASK FUNCTIONALITY */
 taskForm.addEventListener("submit", function(event){
     //prevents page refresh
     event.preventDefault();
     //get input values
-    const title=taskTitle.value.trim();
-    const priority=taskPriority.value;
-    const dueDate=taskDueDate.value;
-    const dueTime = taskDueTime.value;
-    const description = taskDescription.value.trim();
-    //Create new task object
-    const newTask= {
-        id: Date.now(),
-        title: title,
-        description: description,
-        priority: priority,
-        dueDate: dueDate,
-        dueTime: dueTime,
-        completed: false
+    const title = taskTitle.value.trim();
+const priority = taskPriority.value;
+const dueDate = taskDueDate.value;
+const dueTime = taskDueTime.value;
+const description = taskDescription.value.trim();
 
-    };
+// Get reminder details
+const reminderEnabled = taskReminderEnabled.checked;
+const selectedReminderType = reminderType.value;
+
+let customReminderAt = null;
+
+// Validate custom reminder
+if (reminderEnabled && selectedReminderType === "custom") {
+
+    if (!customReminderDate.value || !customReminderTime.value) {
+        alert("Please select custom reminder date and time.");
+        return;
+    }
+
+    customReminderAt = `${customReminderDate.value}T${customReminderTime.value}`;
+
+    const reminderDate = new Date(customReminderAt);
+    const taskDate = new Date(`${dueDate}T${dueTime}`);
+
+    if (reminderDate >= taskDate) {
+        alert("Reminder must be before the task deadline.");
+        return;
+    }
+}
+    //Create new task object
+    const newTask = {
+    id: Date.now(),
+    title: title,
+    description: description,
+    priority: priority,
+    dueDate: dueDate,
+    dueTime: dueTime,
+
+    // Reminder information
+reminderEnabled: reminderEnabled,
+reminderType: selectedReminderType,
+reminderAt: customReminderAt,
+
+browserNotification: reminderEnabled
+    ? browserReminderEnabled.checked
+    : false,
+
+reminderChannel: reminderEnabled && !browserReminderEnabled.checked
+    ? reminderChannel.value
+    : null,
+
+completed: false
+};
     //add task to array
     tasks.push(newTask);
     saveTasks();
@@ -74,6 +269,7 @@ taskForm.addEventListener("submit", function(event){
     console.log(tasks);
     //Clear form
     taskForm.reset();
+    updateReminderSettings();
 
 
 });

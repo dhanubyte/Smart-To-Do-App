@@ -224,12 +224,27 @@ body {
     font-size: 20px;
     margin-bottom: 20px;
 }
-/* FORM LAYOUT */
+/* CLEAN TASK FORM LAYOUT */
+
 #taskForm {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(130px, 1fr) minmax(150px,1fr) auto;
-    gap: 12px;
-    align-items: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+/* Full-width fields */
+#taskTitle,
+#taskForm textarea,
+.reminder-settings {
+    grid-column: 1 / -1;
+}
+
+/* Add Task button */
+#taskForm button {
+    grid-column: 1 / -1;
+    width: 220px;
+    min-height: 46px;
 }
 /* INPUTS AND DROPDOWN */
 #taskForm input,
@@ -955,4 +970,354 @@ body.sidebar-open {
     padding: 4px 8px;
     border-radius: 5px;
     background: var(--border-color);
+}
+
+    background: var(--input-bg, #20212B);
+    color: var(--text-color, #fff);
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.reminder-settings input:focus,
+.reminder-settings select:focus {
+    border-color: #ED7A5A;
+}
+
+.reminder-settings input[type="checkbox"] {
+    accent-color: #ED7A5A;
+    margin-right: 8px;
+}
+
+#customReminderContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#customReminderContainer[hidden] {
+    display: none;
+}
+
+.reminder-note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted, #aaa);
+    line-height: 1.5;
+}
+
+/* Disabled reminder controls */
+
+.reminder-settings select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .reminder-settings {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .reminder-settings h3 {
+        font-size: 16px;
+    }
+}
+/* ============================= */
+/* REMINDER SETTINGS */
+/* ============================= */
+
+.reminder-settings {
+    width: 100%;
+    margin-top: 4px;
+    padding: 22px;
+    background: var(--input-color);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Reminder heading */
+
+.reminder-settings h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+/* Reminder checkbox */
+
+.reminder-settings label {
+    display: block;
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.reminder-settings input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--acent-color);
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* Reminder dropdowns and date/time */
+
+.reminder-settings input:not([type="checkbox"]),
+.reminder-settings select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    margin-top: 7px;
+
+    background: var(--card-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.reminder-settings input:focus,
+.reminder-settings select:focus {
+    border-color: var(--acent-color);
+    box-shadow: 0 0 0 3px rgba(237, 122, 90, 0.12);
+}
+
+/* Custom reminder fields */
+
+#customReminderContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#customReminderContainer[hidden] {
+    display: none !important;
+}
+
+/* Reminder note */
+
+.reminder-note {
+    margin: 0;
+    color: var(--muted-color);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Disabled controls */
+
+.reminder-settings select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+    #taskForm {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #taskTitle,
+    #taskForm textarea,
+    .reminder-settings,
+    #taskForm button {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    #taskForm {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #taskTitle,
+    #taskForm textarea,
+    .reminder-settings,
+    #taskForm button {
+        grid-column: 1;
+        width: 100%;
+    }
+
+    .reminder-settings {
+        padding: 16px;
+    }
+}
+/* ============================= */
+/* REMINDER TOGGLE SWITCH */
+/* ============================= */
+
+.reminder-settings .reminder-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 14px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    background: var(--card-color);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.reminder-toggle:hover {
+    border-color: #ED7A5A;
+}
+
+.reminder-toggle-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.reminder-toggle-text strong {
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.reminder-toggle-text small {
+    font-size: 12px;
+    color: var(--muted-color);
+    font-weight: normal;
+}
+
+/* Custom toggle */
+
+.reminder-settings .reminder-toggle input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 44px;
+    height: 24px;
+    min-width: 44px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    border-radius: 20px;
+    background: #777;
+
+    cursor: pointer;
+    position: relative;
+    transition: 0.25s ease;
+}
+
+.reminder-toggle input[type="checkbox"]::before {
+    content: "";
+    position: absolute;
+
+    width: 18px;
+    height: 18px;
+
+    left: 3px;
+    top: 3px;
+
+    background: white;
+    border-radius: 50%;
+    transition: 0.25s ease;
+}
+
+.reminder-toggle input[type="checkbox"]:checked {
+    background: #ED7A5A;
+}
+
+.reminder-toggle input[type="checkbox"]:checked::before {
+    transform: translateX(20px);
+}
+
+.reminder-toggle input[type="checkbox"]:focus-visible {
+    outline: 2px solid #ED7A5A;
+    outline-offset: 3px;
+}
+/* FIX REMINDER TOGGLE WIDTH */
+
+#taskForm .reminder-settings .reminder-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 15px;
+}
+
+#taskForm .reminder-settings .reminder-toggle input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 24px !important;
+
+    flex: 0 0 44px;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: none !important;
+    border-radius: 20px;
+    background: #777;
+    box-shadow: none;
+
+    position: relative;
+    cursor: pointer;
+}
+
+#taskForm .reminder-settings .reminder-toggle input[type="checkbox"]::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.25s ease;
+}
+
+#taskForm .reminder-settings .reminder-toggle input[type="checkbox"]:checked {
+    background: #ED7A5A;
+}
+
+#taskForm .reminder-settings .reminder-toggle input[type="checkbox"]:checked::before {
+    transform: translateX(20px);
+}
+/* BROWSER REMINDER TOGGLE */
+
+#browserReminderEnabled {
+    accent-color: #ED7A5A;
+}
+
+/* Reuse the existing reminder-toggle design */
+.reminder-settings .reminder-toggle {
+    width: 100%;
+    box-sizing: border-box;
+}
+/* STACK REMINDER TOGGLES VERTICALLY */
+
+#taskForm .reminder-settings {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
+    gap: 14px;
+}
+
+#taskForm .reminder-settings > .reminder-toggle {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    flex: none;
 }

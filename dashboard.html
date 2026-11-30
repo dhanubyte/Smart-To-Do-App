@@ -187,8 +187,73 @@
                         <option value="High">High</option>
                     </select>
                     <input type="date" id="taskDueDate" required>
-                    <input type="time" id="taskDueTime" required>
-                    <button type="submit">Add Task</button>
+<input type="time" id="taskDueTime" required>
+
+<!-- REMINDER SETTINGS -->
+<div class="reminder-settings">
+
+    <h3>🔔 Reminder Settings</h3>
+
+    <label class="reminder-toggle" for="taskReminderEnabled">
+
+    <span class="reminder-toggle-text">
+        <strong>Enable Task Reminder</strong>
+        <small>Get notified before your task deadline</small>
+    </span>
+    
+
+    <input type="checkbox" id="taskReminderEnabled">
+
+</label>
+<!-- BROWSER NOTIFICATION TOGGLE -->
+
+<label class="reminder-toggle" for="browserReminderEnabled">
+
+    <span class="reminder-toggle-text">
+        <strong>Enable Browser Notifications</strong>
+        <small>Receive reminders through your browser</small>
+    </span>
+
+    <input type="checkbox" id="browserReminderEnabled">
+
+</label>
+
+    <label for="reminderType">Reminder time:</label>
+    <select id="reminderType">
+        <option value="5">5 minutes before</option>
+        <option value="15">15 minutes before</option>
+        <option value="30">30 minutes before</option>
+        <option value="60">1 hour before</option>
+        <option value="1440">1 day before</option>
+        <option value="custom">Custom date and time</option>
+    </select>
+
+    <!-- CUSTOM REMINDER -->
+    <div id="customReminderContainer">
+
+        <label for="customReminderDate">Custom reminder date:</label>
+        <input type="date" id="customReminderDate">
+
+        <label for="customReminderTime">Custom reminder time:</label>
+        <input type="time" id="customReminderTime">
+
+    </div>
+
+    <!-- DELIVERY PREFERENCE -->
+    <label for="reminderChannel">Reminder delivery:</label>
+    <select id="reminderChannel">
+    <option value="email">Email</option>
+    <option value="sms">SMS / Phone</option>
+    <option value="both">Both Email and SMS</option>
+</select>
+
+    <p class="reminder-note">
+        Email and SMS delivery will require backend integration.
+    </p>
+
+</div>
+
+<button type="submit">Add Task</button>
                 </form>
             </section>
             <!--Search and Filter-->
